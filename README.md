@@ -1,77 +1,32 @@
-# 🚀 Custom Git Commands for a Smoother Workflow
+# Custom Git Commands
 
-## Welcome to Custom Git Commands! If you’re tired of typing out long Git commands every time you work, or just want to speed things up with a few shortcuts, you’re in the right place. Here’s a collection of my favorite Git commands that I’ve packaged up to make life easier.
+My git shortcuts, installed with one command (macOS, Linux, Git Bash on Windows):
 
-These commands do things like fast-checkouts, checking the last branches you’ve been working on, and showing your current branch in style.
+```sh
+curl -fsSL https://raw.githubusercontent.com/NonerDude/custom-git-commands/main/install.sh | bash
+```
 
-How to Use This Repo
+Safe to re-run. Adds aliases to your global git config and puts three small scripts in `~/.git-custom-commands`.
 
-You can either:
+## Commands
 
-	1.	Add these Git aliases quickly by running the one-liner commands generated for each script (check out the oneline-configs folder).
-	2.	Explore the scripts and use them manually if you like tweaking things or want to know exactly what’s happening.
+| Command | What it does |
+|---------|--------------|
+| `git chf <part>` | Check out a branch by part of its name (local first, then remote). Lists the options if several match. |
+| `git lbr [-r] [-u] [-n N]` | Last N (default 5) branches you checked out. `-r` reverse, `-u` no duplicates. |
+| `git cu` | Print the current branch in color. |
 
-Either way, these commands are designed to simplify your Git workflow without adding any extra complexity.
+## Aliases
 
-# Commands Breakdown
-
-Here’s a quick rundown of what each command does:
-
-## ⚡ fast-checkout
-
-Command alias: git chf <branch-substring>
-
-You ever forget the exact branch name? Happens to all of us. With fast-checkout, you can just type a part of the branch name and Git will do the hard work of finding it. If there’s more than one match, it’ll show you the options. It’s like Git checkout, but faster.
-
-## 🔄 last-branches
-
-Command alias: git lbr
-
-This command shows you the last few branches you’ve checked out recently, so you don’t have to dig through git log to remember where you’ve been. It even has some cool options:
-
-	•	-r: Show them in reverse order.
-	•	-u: Remove duplicates.
-	•	-n <number>: Control how many branches to show (default is 5).
-
-## 📍 current-branch
-
-Command alias: git cu
-
-Need a quick glance at your current branch? current-branch shows it with a splash of color. It’s nothing fancy, but it saves a few keystrokes and makes you look good in the terminal.
-
-## ✂️ Simple aliases
-
-Short aliases for everyday commands. Install them all globally with `sh simple-aliases.txt`, or copy the lines you want from [simple-aliases.txt](simple-aliases.txt).
-
-| Alias | Runs | Example |
-|-------|------|---------|
-| `git st` | `status` | `git st` |
-| `git co` | `checkout` | `git co main` |
-| `git cp` | `cherry-pick` | `git cp abc123` |
-| `git br` | `branch` | `git br -a` |
-| `git cm` | `commit` | `git cm --amend` |
-| `git cmm` | `commit -m` | `git cmm "Fix bug"` |
-| `git sh` | `stash` | `git sh pop` |
-| `git sha` | `stash push --staged` (stash only staged changes; git 2.35+) | `git sha` |
-| `git shapm` | `stash push --staged -m` (same, with a message) | `git shapm "WIP"` |
-| `git git` | `git` (so a doubled `git git st` still works) | `git git st` |
-
-# Setting Up
-
-To use these commands, you can either:
-
-1.	Run the one-liner:
-Just run the one-liner git config commands stored in the oneline-configs/ folder.
-
-2.	Clone this repo:
-
-Clone the repository locally and manually add the aliases to your Git config. Here’s how you can do it:
-
-1.	Clone the repo:
-   
-		git clone https://github.com/NonerDude/custom-git-commands.git
-		cd custom-git-commands
-2.	Open any .sh file from the bash-scripts/ folder (e.g., fast-checkout.sh), and manually add it to your Git config. For example, to set up the fast-checkout command:
-   
-		git config --global alias.chf '!bash path/to/fast-checkout.sh'
-3.	Repeat for other scripts to add more aliases. Now, you can use the commands in your terminal like any normal Git command.
+| Alias | Runs |
+|-------|------|
+| `st` | `status` |
+| `co` | `checkout` |
+| `cp` | `cherry-pick` |
+| `br` | `branch` |
+| `cm` | `commit` |
+| `cmm` | `commit -m` |
+| `sh` | `stash` |
+| `sha` | `stash push --staged` (git 2.35+) |
+| `shapm` | `stash push --staged -m` |
+| `git` | `git`, so `git git st` still works |

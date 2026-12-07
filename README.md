@@ -39,6 +39,23 @@ Command alias: git cu
 
 Need a quick glance at your current branch? current-branch shows it with a splash of color. It’s nothing fancy, but it saves a few keystrokes and makes you look good in the terminal.
 
+## ✂️ Simple aliases
+
+Short aliases for everyday commands. Install them all globally with `sh simple-aliases.txt`, or copy the lines you want from [simple-aliases.txt](simple-aliases.txt).
+
+| Alias | Runs | Example |
+|-------|------|---------|
+| `git st` | `status` | `git st` |
+| `git co` | `checkout` | `git co main` |
+| `git cp` | `cherry-pick` | `git cp abc123` |
+| `git br` | `branch` | `git br -a` |
+| `git cm` | `commit` | `git cm --amend` |
+| `git cmm` | `commit -m` | `git cmm "Fix bug"` |
+| `git sh` | `stash` | `git sh pop` |
+| `git sha` | `stash push --staged` (stash only staged changes; git 2.35+) | `git sha` |
+| `git shapm` | `stash push --staged -m` (same, with a message) | `git shapm "WIP"` |
+| `git git` | `git` (so a doubled `git git st` still works) | `git git st` |
+
 # Setting Up
 
 To use these commands, you can either:
